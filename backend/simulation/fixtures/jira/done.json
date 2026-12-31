@@ -1,0 +1,56 @@
+{
+  "issues": [
+    {
+      "id": "41",
+      "key": "PAY-1",
+      "fields": {
+        "summary": "Verify payment integration",
+        "status": {
+          "name": "Done"
+        },
+        "project": {
+          "id": "100",
+          "key": "PAY",
+          "name": "Payments"
+        },
+        "assignee": {
+          "accountId": "a1",
+          "displayName": "Asha Rao"
+        },
+        "updated": "2026-12-01T09:08:00Z",
+        "duedate": "2026-12-12",
+        "labels": [
+          "launch"
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Confirm gateway keys before release."
+                }
+              ]
+            }
+          ]
+        },
+        "issuelinks": [
+          {
+            "type": {
+              "name": "Blocks",
+              "inward": "is blocked by"
+            },
+            "inwardIssue": {
+              "id": "42",
+              "key": "PAY-2"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "isLast": true
+}

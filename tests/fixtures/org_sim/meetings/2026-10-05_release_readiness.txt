@@ -1,0 +1,6 @@
+# Meeting: Release Readiness Check
+# Meeting-ID: meet-2026-10-05-release
+[2026-10-05T14:00:00Z] alice: Where do we stand on PAY-101 and PAY-102?
+[2026-10-05T14:01:20Z] bob: Vendor ops delivered the sandbox keys yesterday, so PAY-102 is now Done and load tests passed at 620 RPS.
+[2026-10-05T14:03:10Z] carol: PAY-101 is ready for final security sign-off, though dave mentioned PAY-103 still has an intermittent 429 rate-limit spike.
+[2026-10-05T14:05:00Z] dave: Confirming PAY-103 is Blocked until we raise the partner burst quota.

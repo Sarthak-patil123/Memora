@@ -1,0 +1,15 @@
+.env
+.mailbox/
+*.pem
+.env.*
+!.env.example
+.venv/
+.cache/
+__pycache__/
+.*_cache/
+node_modules/
+dist/
+*.pyc
+*.tsbuildinfo
+docs/
+keys.md

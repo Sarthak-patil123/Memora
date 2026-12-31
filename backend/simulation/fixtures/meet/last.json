@@ -1,0 +1,12 @@
+{
+  "transcriptEntries": [
+    {
+      "name": "conferenceRecords/M/transcripts/T1/entries/E2",
+      "participant": "conferenceRecords/M/participants/P1",
+      "text": "Review milestone on December 12. Do not assign an owner yet.",
+      "startTime": "2026-12-01T09:04:00Z",
+      "endTime": "2026-12-01T09:05:00Z",
+      "languageCode": "en"
+    }
+  ]
+}

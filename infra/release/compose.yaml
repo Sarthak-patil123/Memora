@@ -1,0 +1,64 @@
+name: memora-rehearsal
+x-runtime: &runtime
+  image: ${BACKEND_REPO:?required}@sha256:${BACKEND_SHA:?required}
+  user: "10001:10001"
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [data]
+services:
+  migrate:
+    <<: *runtime
+    profiles: [operator]
+    environment:
+      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?required}
+    command: ["alembic", "upgrade", "head"]
+  api:
+    <<: *runtime
+    networks: [data, web]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?required}
+      ACCESS_DATABASE_URL: ${ACCESS_DATABASE_URL:?required}
+      AUTH_DATABASE_URL: ${AUTH_DATABASE_URL:?required}
+      REDIS_URL: ${REDIS_URL:?required}
+      BROWSER_ORIGIN: ${BROWSER_ORIGIN:?required}
+      MEMORA_METRICS_TOKEN: ${MEMORA_METRICS_TOKEN:?required}
+      SIGNING_KEY: /signing/key.pem
+      MAILBOX: /tmp/mail
+      MEMORA_ADMISSION_FILE: /control/admit
+    volumes:
+      - ${CONTROL_DIR:?required}:/control:ro
+      - ${SIGNING_DIR:?required}:/signing:ro
+  dispatcher:
+    <<: *runtime
+    command: ["python","-m","app.workers.dispatch"]
+    environment:
+      DISPATCH_DATABASE_URL: ${DISPATCH_DATABASE_URL:?required}
+      BROKER_URL: ${BROKER_URL:?required}
+  worker:
+    <<: *runtime
+    command: ["celery","-A","app.workers.celery_app:celery","worker","-Q","io","--concurrency=2","--prefetch-multiplier=1"]
+    stop_grace_period: 75s
+    volumes: ["${RAW_DIR:?required}:/artifacts"]
+    environment:
+      ACCESS_DATABASE_URL: ${ACCESS_DATABASE_URL:?required}
+      BROKER_URL: ${BROKER_URL:?required}
+      ARTIFACT_ROOT: /artifacts
+  beat:
+    <<: *runtime
+    command: ["celery","-A","app.workers.celery_app:celery","beat","--schedule=/tmp/schedule"]
+    environment:
+      BROKER_URL: ${BROKER_URL:?required}
+  edge:
+    <<: *runtime
+    image: ${EDGE_REPO:?required}@sha256:${EDGE_SHA:?required}
+    networks: [web]
+    depends_on: [api]
+    volumes: ["${TLS_DIR:?required}:/tls:ro"]
+    ports: ["127.0.0.1:8443:8443"]
+networks:
+  data:
+    external: true
+    name: ${PRIVATE_NETWORK:?required}
+  web: {}

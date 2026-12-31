@@ -1,0 +1,29 @@
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: memora_unknown_meters
+        values: '0 1 0'
+      - series: memora_oldest_queued_seconds
+        values: '300 301 0'
+    alert_rule_test:
+      - eval_time: 0s
+        alertname: MemoraQueueDelayed
+        exp_alerts: []
+      - eval_time: 15s
+        alertname: MemoraQueueDelayed
+        exp_alerts:
+          - exp_annotations:
+              summary: Check worker availability and queue capacity
+      - eval_time: 15s
+        alertname: MemoraUnknownUsage
+        exp_alerts:
+          - exp_annotations:
+              summary: Reconcile reserved provider usage before retrying
+      - eval_time: 30s
+        alertname: MemoraQueueDelayed
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: MemoraUnknownUsage
+        exp_alerts: []

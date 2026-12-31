@@ -1,0 +1,79 @@
+name: Foundation quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6380:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install web dependencies for browser tests
+        working-directory: frontend
+        run: npm ci
+      - name: Backend contracts
+        working-directory: backend
+        env:
+          TEST_REDIS_URL: redis://127.0.0.1:6380/0
+          RUN_BROKER_TESTS: "1"
+          CHROME_CHANNEL: chrome
+        run: |
+          python -m pip install uv==0.12.5
+          if ! command -v redis-server; then sudo apt-get update && sudo apt-get install -y redis-server; fi
+          uv sync --locked --python 3.12
+          uv run --frozen ruff check app migrations simulation ../tests ../infra/release
+          uv run --frozen mypy app migrations simulation ../infra/release/smoke.py
+          PG_BIN="$(pg_config --bindir)" uv run --frozen python -m pytest --import-mode=importlib ../tests
+      - name: Web contracts
+        working-directory: frontend
+        run: |
+          npm test
+          DATABASE_URL=memora_private_canary npm run build
+          if grep -rF memora_private_canary dist; then exit 1; fi
+      - name: Check unprivileged release TLS and routing
+        run: |
+          work=$(mktemp -d)
+          (cd "$work" && apt-get download nginx nginx-common && for p in *.deb; do dpkg-deb -x "$p" .; done)
+          PATH="$work/usr/sbin:$PATH" MIME_TYPES="$work/etc/nginx/mime.types" bash infra/release/check-edge.sh
+      - name: Verify Compose startup, outage and persistence
+        env:
+          POSTGRES_PASSWORD: isolatedCIOnly
+          APP_DB_PASSWORD: isolatedAppCIOnly
+          AUTH_DB_PASSWORD: isolatedAuthCIOnly
+          ACCESS_DB_PASSWORD: isolatedWorkspaceCIOnly
+          DISPATCH_DB_PASSWORD: isolatedDispatchCIOnly
+        run: |
+          compose() { docker compose -f infra/compose.yaml "$@"; }
+          compose config -q
+          compose up --build --wait --wait-timeout 120
+          curl -kfsS --retry 10 --retry-connrefused https://localhost:5173/ | grep Memora
+          curl -kfsS https://localhost:5173/ready | grep '"ready"'
+          compose exec -T db psql -U memora -Atc "SELECT version_num FROM alembic_version" | grep -x 0014
+          compose exec -T db psql -U memora -Atc "SELECT vector_dims(array_fill(1::real,ARRAY[384])::vector)" | grep -x 384
+          compose exec -T db psql -U memora -c "CREATE TABLE restart_probe AS SELECT 42 AS value"
+          compose stop db
+          test "$(curl -ksS -o /dev/null -w '%{http_code}' https://localhost:5173/ready)" = 503
+          curl -fsS http://127.0.0.1:8000/live | grep live
+          compose up -d --force-recreate --wait db
+          compose exec -T db psql -U memora -Atc 'SELECT value FROM restart_probe' | grep -x 42
+          curl -kfsS --retry 5 https://localhost:5173/ready | grep '"ready"'
+      - name: Stop ephemeral test stack
+        if: always()
+        env:
+          POSTGRES_PASSWORD: isolatedCIOnly
+          APP_DB_PASSWORD: isolatedAppCIOnly
+          AUTH_DB_PASSWORD: isolatedAuthCIOnly
+          ACCESS_DB_PASSWORD: isolatedWorkspaceCIOnly
+          DISPATCH_DB_PASSWORD: isolatedDispatchCIOnly
+        run: docker compose -f infra/compose.yaml down

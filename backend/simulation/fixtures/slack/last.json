@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U1",
+      "ts": "1796115000.000001",
+      "text": "Waiting on PAY-2"
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  }
+}

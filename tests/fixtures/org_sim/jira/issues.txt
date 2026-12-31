@@ -1,0 +1,3 @@
+PAY-101 | Gateway key rotation | In Progress | bob | 2026-10-08 | PAY-102 | Rotate production gateway signing keys and verify zero-downtime rollover.
+PAY-102 | HSM sandbox credentials & load test | Done | carol | 2026-10-05 | | Provision vendor HSM sandbox and validate 500 RPS throughput.
+PAY-103 | Webhook retry backoff | Blocked | dave | 2026-10-06 | | Implement exponential backoff with jitter and resolve partner 429 burst quota.

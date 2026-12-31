@@ -1,0 +1,6 @@
+# Meeting: Payments Architecture Sync
+# Meeting-ID: meet-2026-10-01-arch
+[2026-10-01T09:00:00Z] alice: Let's review PAY-101 and the gateway key rotation before Friday.
+[2026-10-01T09:02:15Z] bob: PAY-101 is In Progress. I am blocked by PAY-102 because the HSM sandbox credentials are still pending from vendor ops.
+[2026-10-01T09:04:30Z] carol: Decision: We will hold the v2 cutover until PAY-102 passes load testing at 500 RPS.
+[2026-10-01T09:06:00Z] dave: Action item for me: I will update the webhook retry backoff in PAY-103 by 2026-10-04.

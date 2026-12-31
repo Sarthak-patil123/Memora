@@ -1,0 +1,20 @@
+{
+  "type": "event_callback",
+  "event_id": "Ev1",
+  "event_time": 1796115301,
+  "event": {
+    "type": "message",
+    "channel": "C1",
+    "subtype": "message_changed",
+    "message": {
+      "type": "message",
+      "user": "U1",
+      "ts": "1796115100.000001",
+      "text": "PAY-1 fix is unverified",
+      "edited": {
+        "user": "U1",
+        "ts": "1796115301.000001"
+      }
+    }
+  }
+}

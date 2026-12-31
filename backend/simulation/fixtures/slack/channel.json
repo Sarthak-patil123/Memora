@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "channel": {
+    "id": "C1",
+    "name": "payments",
+    "is_private": false,
+    "is_im": false
+  }
+}

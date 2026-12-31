@@ -1,0 +1,25 @@
+{
+  "id": "S08",
+  "clock": "2026-12-01T10:00:00Z",
+  "seed": 42,
+  "steps": [
+    {
+      "at": 0,
+      "provider": "slack",
+      "stream": "history",
+      "file": "slack/single.json"
+    },
+    {
+      "at": 3,
+      "provider": "slack",
+      "stream": "replies",
+      "file": "slack/reply.json"
+    },
+    {
+      "at": 6,
+      "provider": "meet",
+      "stream": "entries",
+      "file": "meet/single.json"
+    }
+  ]
+}

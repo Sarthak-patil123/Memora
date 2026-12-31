@@ -1,0 +1,25 @@
+{
+  "id": "S07",
+  "clock": "2026-12-01T10:00:00Z",
+  "seed": 42,
+  "steps": [
+    {
+      "at": 0,
+      "provider": "jira",
+      "stream": "issues",
+      "file": "jira/reopened.json"
+    },
+    {
+      "at": 3,
+      "provider": "jira",
+      "stream": "issues",
+      "file": "jira/done.json"
+    },
+    {
+      "at": 6,
+      "provider": "jira",
+      "stream": "changelog",
+      "file": "jira/changelog.json"
+    }
+  ]
+}

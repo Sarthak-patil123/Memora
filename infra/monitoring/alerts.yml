@@ -1,0 +1,37 @@
+groups:
+  - name: memora
+    rules:
+      - alert: MemoraScrapeUnavailable
+        expr: up{job=~"memora-api|memora-project"} == 0
+        for: 90s
+        annotations:
+          summary: "Verify target health and scrape authorization"
+      - alert: MemoraPublicationDelayed
+        expr: memora_oldest_due_seconds > 300
+        annotations:
+          summary: "Check dispatcher health, broker connectivity and pending retries"
+      - alert: MemoraQueueDelayed
+        expr: memora_oldest_queued_seconds > 300
+        annotations:
+          summary: "Check worker availability and queue capacity"
+      - alert: MemoraLeaseExpired
+        expr: memora_expired_leases > 0
+        for: 30s
+        annotations:
+          summary: "Check the worker and scheduled repair task"
+      - alert: MemoraJobFailures
+        expr: (memora_recent_failed / memora_recent_finished > 0.05) and (memora_recent_finished >= 20)
+        annotations:
+          summary: "Inspect the most recent failed attempts"
+      - alert: MemoraProviderBudget
+        expr: ((memora_gpt_reserved + memora_gpt_spent) / memora_gpt_cap >= 0.8) and (memora_gpt_cap > 0)
+        annotations:
+          summary: "Review provider spending and unresolved reservations"
+      - alert: MemoraUnknownUsage
+        expr: memora_unknown_meters > 0
+        annotations:
+          summary: "Reconcile reserved provider usage before retrying"
+      - alert: MemoraSourceStale
+        expr: memora_stale_sources > 0
+        annotations:
+          summary: "Check source permissions and import history"

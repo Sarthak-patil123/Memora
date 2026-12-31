@@ -1,0 +1,19 @@
+{
+  "id": "S33",
+  "clock": "2026-12-01T10:00:00Z",
+  "seed": 42,
+  "steps": [
+    {
+      "at": 0,
+      "provider": "meet",
+      "stream": "transcripts",
+      "file": "meet/STARTED.json"
+    },
+    {
+      "at": 3,
+      "provider": "meet",
+      "stream": "notes",
+      "file": "meet/notes.json"
+    }
+  ]
+}

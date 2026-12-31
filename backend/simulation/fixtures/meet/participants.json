@@ -1,0 +1,11 @@
+{
+  "participants": [
+    {
+      "name": "conferenceRecords/M/participants/P1",
+      "signedinUser": {
+        "user": "users/1",
+        "displayName": "Asha Rao"
+      }
+    }
+  ]
+}

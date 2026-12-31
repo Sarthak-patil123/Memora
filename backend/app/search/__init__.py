@@ -1,0 +1,1 @@
+"""Scoped source retrieval."""

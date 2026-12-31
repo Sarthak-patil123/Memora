@@ -1,0 +1,12 @@
+{
+  "transcriptEntries": [
+    {
+      "name": "conferenceRecords/M/transcripts/T1/entries/E1",
+      "participant": "conferenceRecords/M/participants/P1",
+      "text": "PAY-1 launch is at risk. Hold the release because gateway keys are missing.",
+      "startTime": "2026-12-01T09:03:00Z",
+      "endTime": "2026-12-01T09:04:00Z",
+      "languageCode": "en"
+    }
+  ]
+}

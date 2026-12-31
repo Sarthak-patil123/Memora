@@ -1,0 +1,54 @@
+blocked blocker impediment obstruction stuck prevented blocking obstacle impediments blockers unresolved waiting pending
+release launch deployment deploy rollout shipping milestone
+deadline due schedule scheduled date dates delivery deliver
+payment payments checkout billing transaction transactions payable
+gateway integration processor processing
+credential credentials key keys authentication secrets
+risk risks risky hazard danger threat concern
+decision decisions decided agreed agreement adopted chose choose
+reason reasons rationale why because cause explanation
+owner owns responsible ownership responsible assignee assigned accountability assignment
+task tasks issue issues ticket tickets work
+status state progress stage
+done completed complete closed resolved fixed finished closure
+reopened reopen reactivated resumed returned
+pending waiting awaiting outstanding unavailable missing delayed
+verify review check confirm validate verified confirmation verification
+meeting conference call discussion transcript minutes
+message thread reply conversation chat slack
+depend depends dependency dependencies prerequisite requires needs
+change changed update updated history historical earlier previous
+conflicting conflict contradictory disputed disagreement disputed
+question questions unknown uncertain unclear clarification
+access permission authorized authorization consent grants
+transfer transition handover successor handoff
+test testing tests quality regression validation
+build compilation compile pipeline ci
+database postgres sql storage persistence
+performance speed slow latency timeout
+incident failure error outage breakdown
+support customer customers client clients
+security privacy confidential protected
+documentation document docs notes report
+plan planning roadmap sprint scope
+api endpoint endpoints service services backend
+frontend interface browser ui website
+mobile android ios phone
+design layout typography visual style
+team group department members people
+approval approve approved authorization signoff
+audit evidence provenance source sources
+bug bugs defect defects fix repair patch
+notification alert email reminder reminders
+budget cost billing expense price spending
+search retrieval ranking query find lookup
+migration transfer upgrade schema
+monitoring metrics observability logs telemetry
+backup restore recovery recover failover
+training onboarding learning induction
+data analytics dashboard reporting charts
+capacity resources staffing availability allocation
+requirements criteria specification requirements
+review proposal proposed suggestion candidate
+direct explicit confirmed approved verified
+not never no without negative

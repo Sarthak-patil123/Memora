@@ -1,0 +1,106 @@
+{
+  "id": "S03",
+  "clock": "2026-12-01T10:00:00Z",
+  "seed": 42,
+  "steps": [
+    {
+      "at": 0,
+      "provider": "jira",
+      "stream": "project",
+      "file": "jira/project.json"
+    },
+    {
+      "at": 3,
+      "provider": "jira",
+      "stream": "issues",
+      "file": "jira/first.json"
+    },
+    {
+      "at": 6,
+      "provider": "jira",
+      "stream": "issues",
+      "cursor": "J2",
+      "file": "jira/last.json"
+    },
+    {
+      "at": 9,
+      "provider": "jira",
+      "stream": "detail",
+      "file": "jira/detail.json"
+    },
+    {
+      "at": 12,
+      "provider": "jira",
+      "stream": "transitions",
+      "file": "jira/transitions.json"
+    },
+    {
+      "at": 15,
+      "provider": "slack",
+      "stream": "channel",
+      "file": "slack/channel.json"
+    },
+    {
+      "at": 18,
+      "provider": "slack",
+      "stream": "user",
+      "file": "slack/user.json"
+    },
+    {
+      "at": 21,
+      "provider": "slack",
+      "stream": "history",
+      "file": "slack/first.json"
+    },
+    {
+      "at": 24,
+      "provider": "slack",
+      "stream": "history",
+      "cursor": "S2",
+      "file": "slack/last.json"
+    },
+    {
+      "at": 27,
+      "provider": "slack",
+      "stream": "permalink",
+      "file": "slack/link.json"
+    },
+    {
+      "at": 30,
+      "provider": "meet",
+      "stream": "conference",
+      "file": "meet/conference.json"
+    },
+    {
+      "at": 33,
+      "provider": "meet",
+      "stream": "participants",
+      "file": "meet/participants.json"
+    },
+    {
+      "at": 36,
+      "provider": "meet",
+      "stream": "sessions",
+      "file": "meet/sessions.json"
+    },
+    {
+      "at": 39,
+      "provider": "meet",
+      "stream": "transcripts",
+      "file": "meet/FILE_GENERATED.json"
+    },
+    {
+      "at": 42,
+      "provider": "meet",
+      "stream": "entries",
+      "file": "meet/first.json"
+    },
+    {
+      "at": 45,
+      "provider": "meet",
+      "stream": "entries",
+      "cursor": "M2",
+      "file": "meet/last.json"
+    }
+  ]
+}

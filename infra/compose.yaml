@@ -1,0 +1,180 @@
+name: memora
+x-backend: &backend
+  build:
+    context: ../backend
+    dockerfile: ../infra/docker/api.Dockerfile
+  networks: [data]
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: memora
+      POSTGRES_DB: memora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local password in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "memora", "-d", "memora"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    networks: [data]
+
+  redis:
+    image: redis:8-alpine
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  broker:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    networks: [data]
+    volumes:
+      - brokerdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+  migrate:
+    build:
+      context: ../backend
+      dockerfile: ../infra/docker/api.Dockerfile
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://memora:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/memora
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set a separate application password}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Set a separate authentication password}
+      ACCESS_DB_PASSWORD: ${ACCESS_DB_PASSWORD:?Set a separate workspace password}
+      DISPATCH_DB_PASSWORD: ${DISPATCH_DB_PASSWORD:?Set a separate dispatcher password}
+    command: ["sh", "-ec", ".venv/bin/python -m app.core.bootstrap && .venv/bin/alembic upgrade head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: ../infra/docker/api.Dockerfile
+    environment:
+      DATABASE_URL: postgresql://memora_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}@db:5432/memora
+      AUTH_DATABASE_URL: postgresql://memora_auth:${AUTH_DB_PASSWORD:?Set AUTH_DB_PASSWORD}@db:5432/memora
+      ACCESS_DATABASE_URL: postgresql://memora_access:${ACCESS_DB_PASSWORD:?Set ACCESS_DB_PASSWORD}@db:5432/memora
+      REDIS_URL: redis://redis:6379/0
+      MAILBOX: /tmp/memora-mail
+      BROWSER_ORIGIN: ${BROWSER_ORIGIN:-https://localhost:5173}
+      MEMORA_METRICS_TOKEN: ${MEMORA_METRICS_TOKEN:-}
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
+      EXTERNAL_AI_ENABLED: ${EXTERNAL_AI_ENABLED:-false}
+      ALLOW_PAID_ASSISTANT: ${ALLOW_PAID_ASSISTANT:-no}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.5-flash}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4.1-mini}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_EMBEDDING_DIMENSIONS: ${OPENAI_EMBEDDING_DIMENSIONS:-384}
+      TOKEN_CAP: ${TOKEN_CAP:-0}
+      SIMULATION_ORG_DIR: ${SIMULATION_ORG_DIR:-tests/fixtures/org_sim}
+      SIMULATION_ORG_NAME: ${SIMULATION_ORG_NAME:-Acme Payments (Sim)}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [web, data]
+
+  dispatcher:
+    <<: *backend
+    command: [".venv/bin/python", "-m", "app.workers.dispatch"]
+    environment:
+      DISPATCH_DATABASE_URL: postgresql://memora_dispatch:${DISPATCH_DB_PASSWORD:?Set DISPATCH_DB_PASSWORD}@db:5432/memora
+      BROKER_URL: redis://broker:6379/0
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    volumes: ["artifacts:/artifacts"]
+    <<: *backend
+    command: [".venv/bin/celery", "-A", "app.workers.celery_app:celery", "worker", "-Q", "io", "--concurrency=2", "--loglevel=INFO"]
+    stop_grace_period: 75s
+    environment:
+      ARTIFACT_ROOT: /artifacts
+      ACCESS_DATABASE_URL: postgresql://memora_access:${ACCESS_DB_PASSWORD:?Set ACCESS_DB_PASSWORD}@db:5432/memora
+      BROKER_URL: redis://broker:6379/0
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
+      EXTERNAL_AI_ENABLED: ${EXTERNAL_AI_ENABLED:-false}
+      ALLOW_PAID_EXTRACTION: ${ALLOW_PAID_EXTRACTION:-no}
+      ALLOW_PAID_ASSISTANT: ${ALLOW_PAID_ASSISTANT:-no}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_BASE_URL: ${GEMINI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.5-flash}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4.1-mini}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      OPENAI_EMBEDDING_DIMENSIONS: ${OPENAI_EMBEDDING_DIMENSIONS:-384}
+      TOKEN_CAP: ${TOKEN_CAP:-0}
+      EXTRACTION_INPUT_NANOUSD: ${EXTRACTION_INPUT_NANOUSD:-0}
+      EXTRACTION_OUTPUT_NANOUSD: ${EXTRACTION_OUTPUT_NANOUSD:-0}
+      EXTRACTION_REDIS_URL: ${EXTRACTION_REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      broker:
+        condition: service_healthy
+
+  beat:
+    <<: *backend
+    command: [".venv/bin/celery", "-A", "app.workers.celery_app:celery", "beat", "--schedule=/tmp/memora-schedule"]
+    environment:
+      BROKER_URL: redis://broker:6379/0
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  flower:
+    <<: *backend
+    profiles: [monitoring]
+    command: [".venv/bin/celery", "-A", "app.workers.celery_app:celery", "flower", "--port=5555"]
+    environment:
+      BROKER_URL: redis://broker:6379/0
+    ports: ["127.0.0.1:5555:5555"]
+    networks: [web, data]
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../frontend
+      dockerfile: ../infra/docker/web.Dockerfile
+    environment:
+      API_ORIGIN: http://api:8000
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on: [api]
+    networks: [web]
+
+networks:
+  web: {}
+  data:
+    internal: true
+volumes:
+  pgdata: {}
+  brokerdata: {}
+  artifacts: {}

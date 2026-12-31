@@ -1,0 +1,23 @@
+{
+  "org_name": "Acme Payments (Sim)",
+  "project_key": "PAY",
+  "project_name": "Payments Gateway v2",
+  "members": [
+    {"id": "alice", "name": "Alice Chen", "role": "owner"},
+    {"id": "bob", "name": "Bob Patel", "role": "member"},
+    {"id": "carol", "name": "Carol Diaz", "role": "member"},
+    {"id": "dave", "name": "Dave Kim", "role": "member"}
+  ],
+  "streams": {
+    "meetings": [
+      "meetings/2026-10-01_architecture_sync.txt",
+      "meetings/2026-10-05_release_readiness.txt"
+    ],
+    "slack": [
+      "slack/payments_channel.txt"
+    ],
+    "jira": [
+      "jira/issues.txt"
+    ]
+  }
+}

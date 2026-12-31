@@ -1,0 +1,20 @@
+{
+  "baseline": "0996511c06119a77e020d9e41c6e0f8916445c26",
+  "working_tree": "uncommitted",
+  "provider": "offline",
+  "paid_tokens": 0,
+  "native_pgvector": false,
+  "migration": "0013",
+  "image": null,
+  "sha256": {
+    "backend/app": "b8641efd9315fbad325d9347db2f38d95a573a43ead56fff3c03074f8ea9e135",
+    "tests/assurance": "f010a51e1cd42ffba8788bafb296dd237fbb185408e74a127c4180ffa9e5c909",
+    "backend/uv.lock": "ed0474532c27509491d59b7f41419685de1764ce7529af8f67ad97300c8e4383",
+    "frontend/package-lock.json": "82d4de61346aac5650399aef256f60baf5c8d2c4a32a879c4bc71fddf87f24b9",
+    "backend/app/search/training.txt": "41296877832e12beb6270ee817731ce9540c9337f11e0a713fd4809faff12a2b",
+    "tests/evals/archive-v1.json": "b58273b9cee8f28e99de92a538cc3909454aac7a287b039f12b9fe88e63f4ecd",
+    "tests/conftest.py": "1d4ca3b0ce4a3000750866b3a37614ea306c5f4ffab0c4c9f23f87eea6ab69ca",
+    "tests/access/test_workspace.py": "e944b08ce32f6f6f09259aff899d5ff9b374bc62288349964c0b79af358af819",
+    "tests/auth/test_browser.py": "e382d943a40c6e680bce63b5d6091d624bf9a4df255556645eafce78846577bf"
+  }
+}

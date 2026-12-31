@@ -1,0 +1,9 @@
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!app/**/*.py
+!app/search/training.txt
+!migrations/**/*.py
+!simulation/**
+**/__pycache__

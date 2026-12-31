@@ -1,0 +1,2252 @@
+[
+ {
+  "project": "Archive 1",
+  "date": "2025-10-01",
+  "events": [
+   [
+    "ARC-100",
+    "Blocked",
+    8,
+    "ARC-101"
+   ],
+   [
+    "ARC-100",
+    "Done",
+    10,
+    "ARC-101"
+   ],
+   [
+    "ARC-101",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-102",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-102",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-100?",
+    null,
+    [
+     [
+      "ARC-100",
+      "status",
+      "Done",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-100?",
+    9,
+    [
+     [
+      "ARC-100",
+      "status",
+      "Blocked",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-107 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-102 resolved?",
+    null,
+    [
+     [
+      "ARC-102",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-102",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-100's dependency?",
+    null,
+    [
+     [
+      "ARC-100",
+      "depends_on",
+      "ARC-101",
+      10
+     ],
+     [
+      "ARC-101",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-100"
+ },
+ {
+  "project": "Archive 2",
+  "date": "2025-10-02",
+  "events": [
+   [
+    "ARC-110",
+    "Done",
+    8,
+    "ARC-111"
+   ],
+   [
+    "ARC-110",
+    "Reopened",
+    10,
+    "ARC-111"
+   ],
+   [
+    "ARC-111",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-112",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-112",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-110?",
+    null,
+    [
+     [
+      "ARC-110",
+      "status",
+      "Reopened",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-110?",
+    9,
+    [
+     [
+      "ARC-110",
+      "status",
+      "Done",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-117 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-112 resolved?",
+    null,
+    [
+     [
+      "ARC-112",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-112",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-110's dependency?",
+    null,
+    [
+     [
+      "ARC-110",
+      "depends_on",
+      "ARC-111",
+      10
+     ],
+     [
+      "ARC-111",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-110"
+ },
+ {
+  "project": "Archive 3",
+  "date": "2025-10-03",
+  "events": [
+   [
+    "ARC-120",
+    "In Progress",
+    8,
+    "ARC-121"
+   ],
+   [
+    "ARC-120",
+    "Blocked",
+    10,
+    "ARC-121"
+   ],
+   [
+    "ARC-121",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-122",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-122",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-120?",
+    null,
+    [
+     [
+      "ARC-120",
+      "status",
+      "Blocked",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-120?",
+    9,
+    [
+     [
+      "ARC-120",
+      "status",
+      "In Progress",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-127 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-122 resolved?",
+    null,
+    [
+     [
+      "ARC-122",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-122",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-120's dependency?",
+    null,
+    [
+     [
+      "ARC-120",
+      "depends_on",
+      "ARC-121",
+      10
+     ],
+     [
+      "ARC-121",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-120"
+ },
+ {
+  "project": "Archive 4",
+  "date": "2025-10-04",
+  "events": [
+   [
+    "ARC-130",
+    "Open",
+    8,
+    "ARC-131"
+   ],
+   [
+    "ARC-130",
+    "In Progress",
+    10,
+    "ARC-131"
+   ],
+   [
+    "ARC-131",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-132",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-132",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-130?",
+    null,
+    [
+     [
+      "ARC-130",
+      "status",
+      "In Progress",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-130?",
+    9,
+    [
+     [
+      "ARC-130",
+      "status",
+      "Open",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-137 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-132 resolved?",
+    null,
+    [
+     [
+      "ARC-132",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-132",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-130's dependency?",
+    null,
+    [
+     [
+      "ARC-130",
+      "depends_on",
+      "ARC-131",
+      10
+     ],
+     [
+      "ARC-131",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-130"
+ },
+ {
+  "project": "Archive 5",
+  "date": "2025-10-05",
+  "events": [
+   [
+    "ARC-140",
+    "Blocked",
+    8,
+    "ARC-141"
+   ],
+   [
+    "ARC-140",
+    "Done",
+    10,
+    "ARC-141"
+   ],
+   [
+    "ARC-141",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-142",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-142",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-140?",
+    null,
+    [
+     [
+      "ARC-140",
+      "status",
+      "Done",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-140?",
+    9,
+    [
+     [
+      "ARC-140",
+      "status",
+      "Blocked",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-147 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-142 resolved?",
+    null,
+    [
+     [
+      "ARC-142",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-142",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-140's dependency?",
+    null,
+    [
+     [
+      "ARC-140",
+      "depends_on",
+      "ARC-141",
+      10
+     ],
+     [
+      "ARC-141",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-140"
+ },
+ {
+  "project": "Archive 6",
+  "date": "2025-10-06",
+  "events": [
+   [
+    "ARC-150",
+    "Done",
+    8,
+    "ARC-151"
+   ],
+   [
+    "ARC-150",
+    "Reopened",
+    10,
+    "ARC-151"
+   ],
+   [
+    "ARC-151",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-152",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-152",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-150?",
+    null,
+    [
+     [
+      "ARC-150",
+      "status",
+      "Reopened",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-150?",
+    9,
+    [
+     [
+      "ARC-150",
+      "status",
+      "Done",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-157 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-152 resolved?",
+    null,
+    [
+     [
+      "ARC-152",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-152",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-150's dependency?",
+    null,
+    [
+     [
+      "ARC-150",
+      "depends_on",
+      "ARC-151",
+      10
+     ],
+     [
+      "ARC-151",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-150"
+ },
+ {
+  "project": "Archive 7",
+  "date": "2025-10-07",
+  "events": [
+   [
+    "ARC-160",
+    "In Progress",
+    8,
+    "ARC-161"
+   ],
+   [
+    "ARC-160",
+    "Blocked",
+    10,
+    "ARC-161"
+   ],
+   [
+    "ARC-161",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-162",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-162",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-160?",
+    null,
+    [
+     [
+      "ARC-160",
+      "status",
+      "Blocked",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-160?",
+    9,
+    [
+     [
+      "ARC-160",
+      "status",
+      "In Progress",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-167 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-162 resolved?",
+    null,
+    [
+     [
+      "ARC-162",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-162",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-160's dependency?",
+    null,
+    [
+     [
+      "ARC-160",
+      "depends_on",
+      "ARC-161",
+      10
+     ],
+     [
+      "ARC-161",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-160"
+ },
+ {
+  "project": "Archive 8",
+  "date": "2025-10-08",
+  "events": [
+   [
+    "ARC-170",
+    "Open",
+    8,
+    "ARC-171"
+   ],
+   [
+    "ARC-170",
+    "In Progress",
+    10,
+    "ARC-171"
+   ],
+   [
+    "ARC-171",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-172",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-172",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-170?",
+    null,
+    [
+     [
+      "ARC-170",
+      "status",
+      "In Progress",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-170?",
+    9,
+    [
+     [
+      "ARC-170",
+      "status",
+      "Open",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-177 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-172 resolved?",
+    null,
+    [
+     [
+      "ARC-172",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-172",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-170's dependency?",
+    null,
+    [
+     [
+      "ARC-170",
+      "depends_on",
+      "ARC-171",
+      10
+     ],
+     [
+      "ARC-171",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-170"
+ },
+ {
+  "project": "Archive 9",
+  "date": "2025-10-09",
+  "events": [
+   [
+    "ARC-180",
+    "Blocked",
+    8,
+    "ARC-181"
+   ],
+   [
+    "ARC-180",
+    "Done",
+    10,
+    "ARC-181"
+   ],
+   [
+    "ARC-181",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-182",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-182",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-180?",
+    null,
+    [
+     [
+      "ARC-180",
+      "status",
+      "Done",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-180?",
+    9,
+    [
+     [
+      "ARC-180",
+      "status",
+      "Blocked",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-187 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-182 resolved?",
+    null,
+    [
+     [
+      "ARC-182",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-182",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-180's dependency?",
+    null,
+    [
+     [
+      "ARC-180",
+      "depends_on",
+      "ARC-181",
+      10
+     ],
+     [
+      "ARC-181",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-180"
+ },
+ {
+  "project": "Archive 10",
+  "date": "2025-10-10",
+  "events": [
+   [
+    "ARC-190",
+    "Done",
+    8,
+    "ARC-191"
+   ],
+   [
+    "ARC-190",
+    "Reopened",
+    10,
+    "ARC-191"
+   ],
+   [
+    "ARC-191",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-192",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-192",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-190?",
+    null,
+    [
+     [
+      "ARC-190",
+      "status",
+      "Reopened",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-190?",
+    9,
+    [
+     [
+      "ARC-190",
+      "status",
+      "Done",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-197 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-192 resolved?",
+    null,
+    [
+     [
+      "ARC-192",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-192",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-190's dependency?",
+    null,
+    [
+     [
+      "ARC-190",
+      "depends_on",
+      "ARC-191",
+      10
+     ],
+     [
+      "ARC-191",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "temporary",
+   "permanent"
+  ],
+  "owner": "ARC-190"
+ },
+ {
+  "project": "Archive 11",
+  "date": "2025-10-11",
+  "events": [
+   [
+    "ARC-200",
+    "In Progress",
+    8,
+    "ARC-201"
+   ],
+   [
+    "ARC-200",
+    "Blocked",
+    10,
+    "ARC-201"
+   ],
+   [
+    "ARC-201",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-202",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-202",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-200?",
+    null,
+    [
+     [
+      "ARC-200",
+      "status",
+      "Blocked",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-200?",
+    9,
+    [
+     [
+      "ARC-200",
+      "status",
+      "In Progress",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-207 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-202 resolved?",
+    null,
+    [
+     [
+      "ARC-202",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-202",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-200's dependency?",
+    null,
+    [
+     [
+      "ARC-200",
+      "depends_on",
+      "ARC-201",
+      10
+     ],
+     [
+      "ARC-201",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-200"
+ },
+ {
+  "project": "Archive 12",
+  "date": "2025-10-12",
+  "events": [
+   [
+    "ARC-210",
+    "Open",
+    8,
+    "ARC-211"
+   ],
+   [
+    "ARC-210",
+    "In Progress",
+    10,
+    "ARC-211"
+   ],
+   [
+    "ARC-211",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-212",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-212",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-210?",
+    null,
+    [
+     [
+      "ARC-210",
+      "status",
+      "In Progress",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-210?",
+    9,
+    [
+     [
+      "ARC-210",
+      "status",
+      "Open",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-217 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-212 resolved?",
+    null,
+    [
+     [
+      "ARC-212",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-212",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-210's dependency?",
+    null,
+    [
+     [
+      "ARC-210",
+      "depends_on",
+      "ARC-211",
+      10
+     ],
+     [
+      "ARC-211",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-210"
+ },
+ {
+  "project": "Archive 13",
+  "date": "2025-10-13",
+  "events": [
+   [
+    "ARC-220",
+    "Blocked",
+    8,
+    "ARC-221"
+   ],
+   [
+    "ARC-220",
+    "Done",
+    10,
+    "ARC-221"
+   ],
+   [
+    "ARC-221",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-222",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-222",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-220?",
+    null,
+    [
+     [
+      "ARC-220",
+      "status",
+      "Done",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-220?",
+    9,
+    [
+     [
+      "ARC-220",
+      "status",
+      "Blocked",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-227 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-222 resolved?",
+    null,
+    [
+     [
+      "ARC-222",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-222",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-220's dependency?",
+    null,
+    [
+     [
+      "ARC-220",
+      "depends_on",
+      "ARC-221",
+      10
+     ],
+     [
+      "ARC-221",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-220"
+ },
+ {
+  "project": "Archive 14",
+  "date": "2025-10-14",
+  "events": [
+   [
+    "ARC-230",
+    "Done",
+    8,
+    "ARC-231"
+   ],
+   [
+    "ARC-230",
+    "Reopened",
+    10,
+    "ARC-231"
+   ],
+   [
+    "ARC-231",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-232",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-232",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-230?",
+    null,
+    [
+     [
+      "ARC-230",
+      "status",
+      "Reopened",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-230?",
+    9,
+    [
+     [
+      "ARC-230",
+      "status",
+      "Done",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-237 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-232 resolved?",
+    null,
+    [
+     [
+      "ARC-232",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-232",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-230's dependency?",
+    null,
+    [
+     [
+      "ARC-230",
+      "depends_on",
+      "ARC-231",
+      10
+     ],
+     [
+      "ARC-231",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-230"
+ },
+ {
+  "project": "Archive 15",
+  "date": "2025-10-15",
+  "events": [
+   [
+    "ARC-240",
+    "In Progress",
+    8,
+    "ARC-241"
+   ],
+   [
+    "ARC-240",
+    "Blocked",
+    10,
+    "ARC-241"
+   ],
+   [
+    "ARC-241",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-242",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-242",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-240?",
+    null,
+    [
+     [
+      "ARC-240",
+      "status",
+      "Blocked",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-240?",
+    9,
+    [
+     [
+      "ARC-240",
+      "status",
+      "In Progress",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-247 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-242 resolved?",
+    null,
+    [
+     [
+      "ARC-242",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-242",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-240's dependency?",
+    null,
+    [
+     [
+      "ARC-240",
+      "depends_on",
+      "ARC-241",
+      10
+     ],
+     [
+      "ARC-241",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-240"
+ },
+ {
+  "project": "Archive 16",
+  "date": "2025-10-16",
+  "events": [
+   [
+    "ARC-250",
+    "Open",
+    8,
+    "ARC-251"
+   ],
+   [
+    "ARC-250",
+    "In Progress",
+    10,
+    "ARC-251"
+   ],
+   [
+    "ARC-251",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-252",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-252",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-250?",
+    null,
+    [
+     [
+      "ARC-250",
+      "status",
+      "In Progress",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-250?",
+    9,
+    [
+     [
+      "ARC-250",
+      "status",
+      "Open",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-257 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-252 resolved?",
+    null,
+    [
+     [
+      "ARC-252",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-252",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-250's dependency?",
+    null,
+    [
+     [
+      "ARC-250",
+      "depends_on",
+      "ARC-251",
+      10
+     ],
+     [
+      "ARC-251",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-250"
+ },
+ {
+  "project": "Archive 17",
+  "date": "2025-10-17",
+  "events": [
+   [
+    "ARC-260",
+    "Blocked",
+    8,
+    "ARC-261"
+   ],
+   [
+    "ARC-260",
+    "Done",
+    10,
+    "ARC-261"
+   ],
+   [
+    "ARC-261",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-262",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-262",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-260?",
+    null,
+    [
+     [
+      "ARC-260",
+      "status",
+      "Done",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-260?",
+    9,
+    [
+     [
+      "ARC-260",
+      "status",
+      "Blocked",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-267 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-262 resolved?",
+    null,
+    [
+     [
+      "ARC-262",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-262",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-260's dependency?",
+    null,
+    [
+     [
+      "ARC-260",
+      "depends_on",
+      "ARC-261",
+      10
+     ],
+     [
+      "ARC-261",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-260"
+ },
+ {
+  "project": "Archive 18",
+  "date": "2025-10-18",
+  "events": [
+   [
+    "ARC-270",
+    "Done",
+    8,
+    "ARC-271"
+   ],
+   [
+    "ARC-270",
+    "Reopened",
+    10,
+    "ARC-271"
+   ],
+   [
+    "ARC-271",
+    "Done",
+    9,
+    null
+   ],
+   [
+    "ARC-272",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-272",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-270?",
+    null,
+    [
+     [
+      "ARC-270",
+      "status",
+      "Reopened",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-270?",
+    9,
+    [
+     [
+      "ARC-270",
+      "status",
+      "Done",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-277 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-272 resolved?",
+    null,
+    [
+     [
+      "ARC-272",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-272",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-270's dependency?",
+    null,
+    [
+     [
+      "ARC-270",
+      "depends_on",
+      "ARC-271",
+      10
+     ],
+     [
+      "ARC-271",
+      "status",
+      "Done",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-270"
+ },
+ {
+  "project": "Archive 19",
+  "date": "2025-10-19",
+  "events": [
+   [
+    "ARC-280",
+    "In Progress",
+    8,
+    "ARC-281"
+   ],
+   [
+    "ARC-280",
+    "Blocked",
+    10,
+    "ARC-281"
+   ],
+   [
+    "ARC-281",
+    "In Progress",
+    9,
+    null
+   ],
+   [
+    "ARC-282",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-282",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-280?",
+    null,
+    [
+     [
+      "ARC-280",
+      "status",
+      "Blocked",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-280?",
+    9,
+    [
+     [
+      "ARC-280",
+      "status",
+      "In Progress",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-287 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-282 resolved?",
+    null,
+    [
+     [
+      "ARC-282",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-282",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-280's dependency?",
+    null,
+    [
+     [
+      "ARC-280",
+      "depends_on",
+      "ARC-281",
+      10
+     ],
+     [
+      "ARC-281",
+      "status",
+      "In Progress",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-280"
+ },
+ {
+  "project": "Archive 20",
+  "date": "2025-10-20",
+  "events": [
+   [
+    "ARC-290",
+    "Open",
+    8,
+    "ARC-291"
+   ],
+   [
+    "ARC-290",
+    "In Progress",
+    10,
+    "ARC-291"
+   ],
+   [
+    "ARC-291",
+    "Blocked",
+    9,
+    null
+   ],
+   [
+    "ARC-292",
+    "Blocked",
+    11,
+    null
+   ],
+   [
+    "ARC-292",
+    "Done",
+    11,
+    null
+   ]
+  ],
+  "questions": [
+   [
+    "status",
+    "What is the status of ARC-290?",
+    null,
+    [
+     [
+      "ARC-290",
+      "status",
+      "In Progress",
+      10
+     ]
+    ]
+   ],
+   [
+    "historical",
+    "Status of ARC-290?",
+    9,
+    [
+     [
+      "ARC-290",
+      "status",
+      "Open",
+      8
+     ]
+    ]
+   ],
+   [
+    "missing",
+    "Is ARC-297 resolved?",
+    null,
+    []
+   ],
+   [
+    "conflict",
+    "Is ARC-292 resolved?",
+    null,
+    [
+     [
+      "ARC-292",
+      "status",
+      "Blocked",
+      11
+     ],
+     [
+      "ARC-292",
+      "status",
+      "Done",
+      11
+     ]
+    ]
+   ],
+   [
+    "multi-hop",
+    "What is the status of ARC-290's dependency?",
+    null,
+    [
+     [
+      "ARC-290",
+      "depends_on",
+      "ARC-291",
+      10
+     ],
+     [
+      "ARC-291",
+      "status",
+      "Blocked",
+      9
+     ]
+    ]
+   ]
+  ],
+  "transfers": [
+   "permanent"
+  ],
+  "owner": "ARC-290"
+ }
+]

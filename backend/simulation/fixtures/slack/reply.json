@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U2",
+      "ts": "1796115200.000001",
+      "text": "See meeting M. Keys still pending.",
+      "thread_ts": "1796115100.000001"
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  }
+}

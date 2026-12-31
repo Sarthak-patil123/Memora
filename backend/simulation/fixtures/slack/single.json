@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "type": "message",
+      "user": "U1",
+      "ts": "1796115100.000001",
+      "text": "PAY-1 looks fixed. Did the gateway team confirm?"
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  }
+}

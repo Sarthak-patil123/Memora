@@ -1,0 +1,11 @@
+{
+  "transitions": [
+    {
+      "id": "81",
+      "name": "Resolve",
+      "to": {
+        "name": "Done"
+      }
+    }
+  ]
+}
